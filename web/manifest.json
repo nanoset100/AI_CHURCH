@@ -1,11 +1,11 @@
 {
-    "name": "ai_canaan_church",
-    "short_name": "ai_canaan_church",
+    "name": "AI 가나안교회",
+    "short_name": "AI 가나안교회",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F9F6F0",
+    "theme_color": "#5C7A5C",
+    "description": "AI 가나안교회에서 공개 설교를 읽고 들으며 오늘의 말씀을 묵상하세요.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
