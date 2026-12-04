@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import '../../models/public_sermon_model.dart';
 import '../../services/church_sermon_service.dart';
+import '../../services/share_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/sermon_list_tile.dart';
 import '../../widgets/today_sermon_card.dart';
@@ -112,9 +112,10 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
   void _openDetail(PublicSermonModel sermon) => Navigator.push(context,
       MaterialPageRoute(builder: (_) => SermonDetailScreen(sermon: sermon)));
 
-  void _shareLink(ChurchSermons church) =>
-      Share.share('${church.churchName} 설교를 휴대폰으로 들어 보세요.\n'
-          '${ChurchSermonService.shareBaseUrl}$_code');
+  void _shareLink(ChurchSermons church) => shareText(
+      context,
+      '${church.churchName} 설교를 휴대폰으로 들어 보세요.\n'
+      '${ChurchSermonService.shareBaseUrl}$_code');
 
   @override
   Widget build(BuildContext context) {

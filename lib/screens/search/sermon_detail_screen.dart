@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import '../../models/public_sermon_model.dart';
+import '../../services/share_service.dart';
 import '../../widgets/prayer_editor.dart';
 import '../../widgets/today_sermon_card.dart';
 
@@ -16,7 +16,8 @@ class SermonDetailScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.share_outlined),
-            onPressed: () => Share.share(
+            onPressed: () => shareText(
+              context,
               '📖 ${sermon.title}\n${sermon.bibleVerse} · ${sermon.pastor}'
               '\n\n${sermon.summary}\n\n✏️ ${sermon.application}',
             ),

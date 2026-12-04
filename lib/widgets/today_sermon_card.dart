@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import '../models/public_sermon_model.dart';
+import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import 'sermon_audio_player.dart';
 import '../screens/search/sermon_detail_screen.dart';
@@ -167,7 +167,7 @@ class TodaySermonCard extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: () => _share(sermon),
+                      onPressed: () => _share(context, sermon),
                       icon: const Icon(Icons.share_outlined, size: 18),
                       label: const Text('이 말씀 나누기'),
                       style: OutlinedButton.styleFrom(
@@ -199,8 +199,9 @@ class TodaySermonCard extends StatelessWidget {
     );
   }
 
-  void _share(PublicSermonModel s) {
-    Share.share(
+  void _share(BuildContext context, PublicSermonModel s) {
+    shareText(
+      context,
       '📖 ${s.title}\n${s.bibleVerse} · ${s.pastor}\n\n'
       '${s.summary}\n\n✏️ 오늘의 적용\n${s.application}\n\n'
       '— AI 가나안교회 · ${s.source}',
