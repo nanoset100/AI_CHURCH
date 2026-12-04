@@ -15,8 +15,10 @@ Future<void> shareText(BuildContext context, String text) async {
   await Clipboard.setData(ClipboardData(text: text));
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-    duration: Duration(seconds: 6),
-    content: Text('복사했어요. 카카오톡 대화방에서 입력칸을 길게 눌러 붙여넣기 해 주세요.',
+    duration: Duration(seconds: 8),
+    content: Text(
+        '복사했어요. 카카오톡 대화방에서 입력칸을 길게 눌러 붙여넣기 해 주세요.\n'
+        '또는 화면 아래 ⋮ 메뉴의 "다른 앱으로 공유"를 눌러도 돼요.',
         style: TextStyle(fontSize: 15)),
   ));
 }

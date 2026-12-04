@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../models/public_sermon_model.dart';
 import '../../services/church_sermon_service.dart';
 import '../../services/share_service.dart';
+import '../../services/web_address_stub.dart'
+    if (dart.library.js_interop) '../../services/web_address.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/sermon_list_tile.dart';
 import '../../widgets/today_sermon_card.dart';
@@ -39,6 +41,7 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
 
   @override
   void dispose() {
+    showChurchInAddress(null);
     _input.dispose();
     super.dispose();
   }
@@ -62,6 +65,7 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
       final church = await ChurchSermonService.load(code);
       if (church == null) {
         await ChurchSermonService.saveCode(null);
+        showChurchInAddress(null);
         if (!mounted) return;
         setState(() {
           _church = null;
@@ -71,6 +75,7 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
         });
       } else {
         await ChurchSermonService.saveCode(code);
+        showChurchInAddress(code);
         if (!mounted) return;
         setState(() {
           _church = church;
@@ -101,6 +106,7 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
 
   Future<void> _changeChurch() async {
     await ChurchSermonService.saveCode(null);
+    showChurchInAddress(null);
     setState(() {
       _church = null;
       _code = null;
