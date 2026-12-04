@@ -12,6 +12,8 @@ class FaithLinkService {
   static Future<bool> openShorts() => _open(shorts);
 
   static Future<bool> openBible() async {
+    // 웹에서도 defaultTargetPlatform은 브라우저의 OS를 따릅니다.
+    // 아이폰 Safari는 iOS, 아이패드 Safari는 macOS로 잡혀 App Store로 갑니다.
     if (defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS) {
       return _open(bibleAppleStore);

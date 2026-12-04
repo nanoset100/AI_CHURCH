@@ -42,7 +42,8 @@ The app uses Firebase, not Supabase.
 - Main collection: `public_sermons`
 - Firestore config: `lib/firebase_options.dart`
 - Android config: `android/app/google-services.json`
-- Rules file: `firestore.rules`
+- Security rules: not in this repo. The single rules file for `daily-wordnote` lives in `logosflow/dailywordnote/firestore.rules`; `public_sermons` is public read, write only for admins of broadcast-approved churches.
+- Indexes: `firestore.indexes.json` records the `public_sermons` indexes this app's queries need. It is a record only (not wired into `firebase.json`); create missing indexes in the Firebase console.
 
 Expected `public_sermons` fields:
 
@@ -89,7 +90,7 @@ The first screen intentionally loads the latest public sermon with `broadcastDat
 
 - latest public sermon for the hero card
 - latest 7 public sermons for the recent strip
-- mock data only when Firestore has no usable sermon data or the query fails completely
+- Firestore's offline cache when the network fails (no mock data)
 
 `SermonProvider.loadRecent()` powers the search tab.
 
@@ -109,6 +110,14 @@ Treat these as reference or legacy files unless the user explicitly asks to work
 - Font is globally set with `GoogleFonts.notoSansKrTextTheme()`.
 - Keep UI senior-friendly: large text, simple navigation, clear actions.
 - Prefer concise Korean copy that matches the current Firebase public sermon experience.
+
+## Web Build Notes
+
+- The same `lib/` code runs on the web (`flutter run -d chrome`, `flutter build web --release`).
+- Web audio uses `widgets/sermon_web_audio.dart` (HTML audio element); native uses `audioplayers`.
+- On the web, prayer notes are stored in the browser (`SharedPreferences` → localStorage). Clearing browser data deletes them, so the prayer screen tells web users to back up.
+- `defaultTargetPlatform` follows the browser's OS on the web, so the bible link sends iPhone/iPad users to the App Store.
+- Deploy the web build with `firebase deploy --only hosting` only.
 
 ## Working Rules
 

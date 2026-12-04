@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../services/prayer_note_service.dart';
 import '../../widgets/prayer_editor.dart';
@@ -47,7 +48,10 @@ class _PrayerScreenState extends State<PrayerScreen> {
             padding: const EdgeInsets.all(16),
             color: AppTheme.primary.withValues(alpha: 0.05),
             child: const Text(
-              '조용히 혼자 하나님께 드리는 기도\n로그인 없이 이 기기에 저장됩니다.',
+              kIsWeb
+                  ? '조용히 혼자 하나님께 드리는 기도\n로그인 없이 이 브라우저에 저장됩니다.\n'
+                      '브라우저 기록을 지우면 사라지니, 오른쪽 위 메뉴에서 가끔 백업해 주세요.'
+                  : '조용히 혼자 하나님께 드리는 기도\n로그인 없이 이 기기에 저장됩니다.',
               style:
                   TextStyle(fontSize: 13, color: AppTheme.textMid, height: 1.6),
               textAlign: TextAlign.center,
