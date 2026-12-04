@@ -44,6 +44,7 @@ The app uses Firebase, not Supabase.
 - Android config: `android/app/google-services.json`
 - Security rules: not in this repo. The single rules file for `daily-wordnote` lives in `logosflow/dailywordnote/firestore.rules`; `public_sermons` is public read, write only for admins of broadcast-approved churches.
 - Indexes: `firestore.indexes.json` records the `public_sermons` indexes this app's queries need. It is a record only (not wired into `firebase.json`); create missing indexes in the Firebase console.
+- Do not add a `firestore.rules` file or a `firestore` entry to `firebase.json` here: a deploy from this repo would overwrite the whole project's rules and break Daily Wordnote.
 
 Expected `public_sermons` fields:
 
@@ -117,7 +118,7 @@ Treat these as reference or legacy files unless the user explicitly asks to work
 - Web audio uses `widgets/sermon_web_audio.dart` (HTML audio element); native uses `audioplayers`.
 - On the web, prayer notes are stored in the browser (`SharedPreferences` → localStorage). Clearing browser data deletes them, so the prayer screen tells web users to back up.
 - `defaultTargetPlatform` follows the browser's OS on the web, so the bible link sends iPhone/iPad users to the App Store.
-- Deploy the web build with `firebase deploy --only hosting` only.
+- Live at https://ai-canaan-church.web.app (Hosting site `ai-canaan-church` in `daily-wordnote`). Redeploy with `flutter build web --release` then `firebase deploy --only hosting --project daily-wordnote`.
 
 ## Working Rules
 

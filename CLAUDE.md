@@ -3,18 +3,6 @@
 This file provides guidance to Claude Code when working with this repository.
 It mirrors `AGENTS.md`; keep the two files in sync.
 
-## 진행 중인 작업 — 먼저 읽을 것
-
-**작업을 시작하기 전에 `HANDOFF_2026-12-04.md`를 반드시 읽고 이어서 진행하세요.**
-(웹 배포 준비와 나중에 검토할 보안 항목이 정리되어 있습니다.)
-
-반드시 지킬 것:
-- **Firestore 규칙은 이 폴더에서 다루지 않습니다.** `daily-wordnote` 프로젝트의 규칙은 하나뿐이고, 원본은 `M:\MyProject777\logosflow\dailywordnote\firestore.rules`입니다(콘솔 게시본과 같음). 이 폴더에 `firestore.rules`를 다시 만들거나 `firebase.json`에 `firestore` 설정을 다시 넣지 마세요.
-- 웹 배포는 `firebase deploy --only hosting`만 사용합니다.
-- 커밋할 때 `git add -A`/`git add .`를 쓰지 마세요. 이번 작업과 무관한 변경(`.dart_tool/`, `build/`, `docs/.pdca-snapshots/` 삭제, `.bkit/`, `android/app/google-services.json`)이 섞여 있습니다. 인계 문서에 적힌 파일만 골라 커밋합니다.
-- 사용자에게는 한국어로, 쉬운 말로 설명합니다.
-- **이 섹션은 임시입니다.** 웹 배포까지 모두 끝나면 사용자에게 확인을 받은 뒤 이 "진행 중인 작업 — 먼저 읽을 것" 섹션 전체를 `CLAUDE.md`에서 지우세요. (인계 문서 `HANDOFF_2026-12-04.md`는 기록으로 남겨 둡니다.)
-
 ## Project Overview
 
 AI Canaan Church (AI 가나안교회) is a Flutter cross-platform app for Korean non-attending believers. The current app shows public sermon content from the `daily-wordnote` Firebase project and provides a local prayer note feature.
@@ -57,6 +45,7 @@ The app uses Firebase, not Supabase.
 - Android config: `android/app/google-services.json`
 - Security rules: not in this repo. The single rules file for `daily-wordnote` lives in `logosflow/dailywordnote/firestore.rules`; `public_sermons` is public read, write only for admins of broadcast-approved churches.
 - Indexes: `firestore.indexes.json` records the `public_sermons` indexes this app's queries need. It is a record only (not wired into `firebase.json`); create missing indexes in the Firebase console.
+- Do not add a `firestore.rules` file or a `firestore` entry to `firebase.json` here: a deploy from this repo would overwrite the whole project's rules and break Daily Wordnote.
 
 Expected `public_sermons` fields:
 
@@ -130,6 +119,7 @@ Treat these as reference or legacy files unless the user explicitly asks to work
 - Web audio uses `widgets/sermon_web_audio.dart` (HTML audio element); native uses `audioplayers`.
 - On the web, prayer notes are stored in the browser (`SharedPreferences` → localStorage). Clearing browser data deletes them, so the prayer screen tells web users to back up.
 - `defaultTargetPlatform` follows the browser's OS on the web, so the bible link sends iPhone/iPad users to the App Store.
+- Live at https://ai-canaan-church.web.app (Hosting site `ai-canaan-church` in `daily-wordnote`). Redeploy with `flutter build web --release` then `firebase deploy --only hosting --project daily-wordnote`.
 
 ## Working Rules
 
