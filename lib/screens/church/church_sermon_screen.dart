@@ -112,12 +112,25 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
   void _openDetail(PublicSermonModel sermon) => Navigator.push(context,
       MaterialPageRoute(builder: (_) => SermonDetailScreen(sermon: sermon)));
 
+  void _shareLink(ChurchSermons church) =>
+      Share.share('${church.churchName} 설교를 휴대폰으로 들어 보세요.\n'
+          '${ChurchSermonService.shareBaseUrl}$_code');
+
   @override
   Widget build(BuildContext context) {
     final church = _church;
     return Scaffold(
       appBar: AppBar(
-          title: Text(church == null ? '우리 교회 설교' : '${church.churchName} 설교')),
+        title: Text(church == null ? '우리 교회 설교' : '${church.churchName} 설교'),
+        actions: [
+          if (church != null && !_loading)
+            IconButton(
+              icon: const Icon(Icons.share_outlined, color: Colors.white),
+              tooltip: '교인에게 설교 링크 보내기',
+              onPressed: () => _shareLink(church),
+            ),
+        ],
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : church == null
@@ -203,9 +216,7 @@ class _ChurchSermonScreenState extends State<ChurchSermonScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
             child: OutlinedButton.icon(
-              onPressed: () =>
-                  Share.share('${church.churchName} 설교를 휴대폰으로 들어 보세요.\n'
-                      '${ChurchSermonService.shareBaseUrl}$_code'),
+              onPressed: () => _shareLink(church),
               icon: const Icon(Icons.share_outlined),
               label: const Text('교인에게 설교 링크 보내기'),
               style: OutlinedButton.styleFrom(
