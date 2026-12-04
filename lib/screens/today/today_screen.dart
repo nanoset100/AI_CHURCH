@@ -8,6 +8,7 @@ import '../../widgets/today_sermon_card.dart';
 import '../../widgets/weekly_strip.dart';
 import '../../widgets/faith_connections.dart';
 import '../search/sermon_detail_screen.dart';
+import '../church/church_sermon_screen.dart';
 
 class TodayScreen extends StatefulWidget {
   final VoidCallback onPrayerTap;
@@ -68,6 +69,25 @@ class _TodayScreenState extends State<TodayScreen> {
                 )
               else
                 _buildEmpty(provider.homeMessage),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const ChurchSermonScreen())),
+                    icon: const Icon(Icons.church_outlined),
+                    label: const Text('우리 교회 설교 듣기',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12))),
+                  ),
+                ),
+              ),
               FaithConnections(onPrayerTap: widget.onPrayerTap),
               if (provider.weekSermons.isNotEmpty)
                 WeeklyStrip(

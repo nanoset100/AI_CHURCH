@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'church/church_sermon_screen.dart';
 import 'today/today_screen.dart';
 import 'search/search_screen.dart';
 import 'prayer/prayer_screen.dart';
@@ -13,6 +15,19 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final code =
+        kIsWeb ? cleanChurchCode(Uri.base.queryParameters['church']) : null;
+    if (code != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (_) => ChurchSermonScreen(initialCode: code))));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

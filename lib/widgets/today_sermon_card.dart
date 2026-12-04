@@ -43,6 +43,7 @@ class TodaySermonCard extends StatelessWidget {
         children: [
           // 헤더 뱃지
           Container(
+            width: double.infinity,
             padding: EdgeInsets.symmetric(
                 horizontal: 16, vertical: readBeforeSummary ? 6 : 10),
             decoration: BoxDecoration(
@@ -56,8 +57,8 @@ class TodaySermonCard extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 const Icon(Icons.radio, size: 14, color: AppTheme.primary),
-                const Text('데일리 말씀노트 공개 설교',
-                    style: TextStyle(
+                Text(sermon.source,
+                    style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.primary)),
@@ -202,7 +203,7 @@ class TodaySermonCard extends StatelessWidget {
     Share.share(
       '📖 ${s.title}\n${s.bibleVerse} · ${s.pastor}\n\n'
       '${s.summary}\n\n✏️ 오늘의 적용\n${s.application}\n\n'
-      '— AI 가나안교회 · 데일리 말씀노트 공개 설교',
+      '— AI 가나안교회 · ${s.source}',
     );
   }
 }
